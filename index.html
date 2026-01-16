@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الفواتير الذكي Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- لوحة التحكم الجانبية (تختفي عند الطباعة) -->
+        <aside class="sidebar no-print">
+            <div class="sidebar-header">
+                <div class="logo">PRO<span>Invoice</span></div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="control-group">
+                    <label>العملة</label>
+                    <select id="currencySelector" onchange="calculate()">
+                        <option value="SAR">ريال سعودي (SAR)</option>
+                        <option value="USD">دولار أمريكي ($)</option>
+                        <option value="EUR">يورو (€)</option>
+                        <option value="EGP">جنيه مصري</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>الضريبة</label>
+                    <div class="toggle-wrapper">
+                        <span>تفعيل الضريبة</span>
+                        <label class="switch">
+                            <input type="checkbox" id="taxStatus" checked onchange="toggleTax()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group" id="taxSettings">
+                    <label>نسبة الضريبة (%)</label>
+                    <input type="number" id="taxRate" value="15" oninput="calculate()">
+                </div>
+
+                <hr>
+
+                <div class="sidebar-actions">
+                    <button class="btn-primary" onclick="validateAndProcess()">
+                        <i>PDF</i> إصدار الفاتورة
+                    </button>
+                    <button class="btn-outline" onclick="resetInvoiceCounter()">
+                        إعادة تعيين الترقيم
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- منطقة العمل (الفاتورة) -->
+        <main class="main-content">
+            <div class="invoice-paper" id="invoice">
+                <!-- رأس الفاتورة -->
+                <div class="paper-header">
+                    <div class="brand-info">
+                        <div class="placeholder-logo">LOGO</div>
+                        <input type="text" class="company-name" placeholder="اسم شركتك هنا" value="مؤسسة الحلول المبتكرة">
+                    </div>
+                    <div class="invoice-label">فاتورة ضريبية</div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="meta-box">
+                        <div class="meta-item">
+                            <span>رقم الفاتورة:</span>
+                            <input type="text" id="invoiceNumber" readonly>
+                        </div>
+                        <div class="meta-item">
+                            <span>التاريخ:</span>
+                            <input type="date" id="invoiceDate">
+                        </div>
+                    </div>
+                    <div class="client-box">
+                        <label>العميل:</label>
+                        <input type="text" id="clientName" placeholder="اسم العميل الكامل..." class="client-name-input">
+                    </div>
+                </div>
+
+                <!-- جدول العناصر -->
+                <div class="table-container">
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th>الوصف</th>
+                                <th width="100">الكمية</th>
+                                <th width="140">السعر</th>
+                                <th width="140">الإجمالي</th>
+                                <th width="40" class="no-print"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody">
+                            <!-- الصفوف تضاف هنا عبر JS -->
+                        </tbody>
+                    </table>
+                    <button class="add-row-btn no-print" onclick="addRow()">+ إضافة بند جديد</button>
+                </div>
+
+                <!-- تذييل الفاتورة -->
+                <div class="paper-footer">
+                    <div class="notes-area">
+                        <label>ملاحظات إضافية</label>
+                        <textarea id="invoiceNotes" placeholder="شروط الدفع، مدة التوريد، شكر للعميل..."></textarea>
+                    </div>
+                    
+                    <div class="totals-area">
+                        <div class="total-row">
+                            <span>المجموع الفرعي</span>
+                            <span id="subTotal">0.00</span>
+                        </div>
+                        <div class="total-row" id="taxDisplay">
+                            <span>الضريبة (<span id="taxRateLabel">15</span>%)</span>
+                            <span id="taxValue">0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>الإجمالي الكلي</span>
+                            <span id="grandTotal">0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
